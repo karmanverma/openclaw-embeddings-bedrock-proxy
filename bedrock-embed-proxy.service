@@ -1,0 +1,21 @@
+[Unit]
+Description=Bedrock Embed Proxy
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/bedrock-embed-proxy
+ExecStart=/usr/bin/node index.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Optional environment overrides
+# Environment=PORT=8090
+# Environment=AWS_REGION=us-east-1
+# Environment=MODEL_ID=amazon.titan-embed-text-v2:0
+
+[Install]
+WantedBy=multi-user.target
